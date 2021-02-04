@@ -12,3 +12,11 @@ sudo docker exec tables_correspondances_mongodb bash -c "mongoimport  --uri mong
 # Restore 
 cp -R backup /opt/tables_correspondances/data/mongodb/backups/20200107-Backup
 sudo docker exec tables_correspondances_mongodb bash -c "mongorestore --gzip --drop --uri mongodb://localhost:27017/tables_correspondances /data/backups/opco-20201229/codeencodesidccs.bson.gz --collection=codeencodesidccs --db=tables-correspondances"
+
+
+# No space left
+`"ENOSPC: no space left on device, .... ` 
+
+```
+docker system prune --force --volumes
+```
