@@ -21,7 +21,7 @@ sudo docker exec tables_correspondances_mongodb bash -c "mongorestore --gzip --d
 docker system prune --force --volumes
 ```
 
-# setup-vm impossible
+# Setup-vm impossible
 
 Raison : 
 - Le serveur bloque lors d'un `do-release-upgrade`
