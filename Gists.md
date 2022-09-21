@@ -34,9 +34,9 @@ fatal: [51.38.49.216]: FAILED! => {"changed": false, "msg": "Failed to update ap
 La version ubuntu n'est plus supporté (rencontré sur les release 20.04 & 21.1 sur OVH). 
 Il faut donc mettre à jour le serveur pour faire aboutir le setup-vm. 
 
-Une des solutions possible est la suivante - une fois connecter au serveur:  
+Une des solutions possibles est la suivante - une fois connecté au serveur:  
 - Commenter tous les répertoires listés dans le fichier /etc/apt/source.list (utilisé par la version de ubuntu pour fetcher les packages). Edit Alan : Dans mon cas j'ai commenté toutes les lignes qui ne l'étaient pas déjà.
-- Faire un `apt dist-upgrade` puis un `apt upgrade` et `apt update` -> le serveur va certainement vous demandez de redémarrer, faite-le.
-- le serveur accepte alors un `do-release-upgrade`. L'opération de montée de version est plus safe depuis la console OVH. Lors de la montée de version faites attention à bien refuser le remplacement des fichiers de configurations sudoers (et un deuxième dont j'ai oublié l'objet, certificats ?). Il s'agit dans ces cas de suivre la recommandation par défaut de l'installation de la distrib qui propose de conserver le fichier et de refuser son remplacement.
+- Faire un `apt dist-upgrade` puis un `apt upgrade` et `apt update` -> le serveur va certainement vous demander de redémarrer, faites-le.
+- le serveur accepte alors un `do-release-upgrade`. Note : L'opération de montée de version est plus safe depuis la console OVH. Lors de la montée de version faites attention à bien refuser le remplacement des fichiers de configurations sudoers (et un deuxième dont j'ai oublié l'objet, certificats ?). Il s'agit dans ces cas de suivre la recommandation par défaut de l'installation de la distrib qui propose de conserver le fichier et de refuser son remplacement.
 
-Dans mon cas le docker reverse-proxy (nginx) n'arrivait plus à démarrer. Un setup-vm a résolu le problème.
+Dans mon cas le docker reverse-proxy (nginx) n'arrivait plus à démarrer. Un setup-vm a résolu le problème. Je n'ai pas investigué mais je suppute un problème de certificats.
