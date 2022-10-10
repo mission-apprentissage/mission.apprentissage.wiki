@@ -5,7 +5,7 @@ Le problème a été solutionné en réinstallant fail2ban 1.0.1 avec la procéd
 Pour avoir l'état du fail2ban a tout moment sur le host : service fail2ban status
 
 
-# 1) download de fail2ban
+\# 1) download de fail2ban
 
 wget https://github.com/fail2ban/fail2ban/releases/download/1.0.1/fail2ban_1.0.1-1.upstream1_all.deb \
      https://github.com/fail2ban/fail2ban/releases/download/1.0.1/fail2ban_1.0.1-1.upstream1_all.deb.asc
