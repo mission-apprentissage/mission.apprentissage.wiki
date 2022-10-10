@@ -39,3 +39,9 @@ sudo dpkg -i fail2ban_1.0.1-1.upstream1_all.deb
 ```
 sudo apt -f install
 ```
+
+6) Restart the service :
+- using service:
+```sudo service fail2ban stop```
+- using client:
+```sudo fail2ban-client stop```
