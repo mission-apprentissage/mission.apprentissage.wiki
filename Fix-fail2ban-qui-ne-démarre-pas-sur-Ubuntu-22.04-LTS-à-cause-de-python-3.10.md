@@ -11,24 +11,24 @@ wget https://github.com/fail2ban/fail2ban/releases/download/1.0.1/fail2ban_1.0.1
      https://github.com/fail2ban/fail2ban/releases/download/1.0.1/fail2ban_1.0.1-1.upstream1_all.deb.asc
 
 
-# 2) check signature (if you want to be sure file is unmodified):
+\# 2) check signature (if you want to be sure file is unmodified):
 
 gpg --verify fail2ban_1.0.1-1.upstream1_all.deb.asc fail2ban_1.0.1-1.upstream1_all.deb
 
-# 3) view details of the package:
+\# 3) view details of the package:
 
 dpkg -I fail2ban_1.0.1-1.upstream1_all.deb
 
-# 4) to ensure the upgrade run gentler (protocol of previous version may be incompatible), stop fail2ban before install:
+\# 4) to ensure the upgrade run gentler (protocol of previous version may be incompatible), stop fail2ban before install:
 
-# using service:
+\# using service:
 sudo service fail2ban stop
-# using client:
+\# using client:
 sudo fail2ban-client stop
 
-# 5) install package using dpkg (standalone package, don't regard dependencies):
+\# 5) install package using dpkg (standalone package, don't regard dependencies):
 
 sudo dpkg -i fail2ban_1.0.1-1.upstream1_all.deb
-# if the package introduces some "broken" dependencies (I don't think so in case of fail2ban which has few dependencies),
-# to fix the unmet dependency issue, run this:
+\# if the package introduces some "broken" dependencies (I don't think so in case of fail2ban which has few dependencies),
+\# to fix the unmet dependency issue, run this:
 sudo apt -f install
