@@ -47,9 +47,14 @@ Hello, si à un moment donné vous avez besoin d'activer un site de maintenance,
 Il suffit de créer un site avec fichiers statiques (cf. image).
 Attention il ne faut pas oublier de supprimer l'enregistrement DNS qui pointe vers l'instance OVH (https://admin.alwaysdata.com/record/?domain=69636).
 Pour l'instant j'ai crée une page html ultra light mais il est possible de modifier cette page pour en faire un truc un peu plus cool.
-IL est possible de se connecter en SSH sur la machine Apache d'alwaysdata et d'uploader des fichiers html
+IL est possible de se connecter en SSH sur la machine Apache d'alwaysdata et d'uploader des fichiers html :
+
+```
 ssh mission-apprentissage@ssh-mission-apprentissage.alwaysdata.net
+```
+
 (Le mot de passe SSH est accessible ici : https://admin.alwaysdata.com/ssh/222335/)
+
 Pour uploader des fichiers :
 ```
 scp -r mon-site/ mission-apprentissage@ssh-mission-apprentissage.alwaysdata.net:/home/mission-apprentissage/www/maintenance/
