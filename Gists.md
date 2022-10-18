@@ -40,3 +40,17 @@ Une des solutions possibles est la suivante - une fois connecté au serveur:
 - le serveur accepte alors un `do-release-upgrade`. Note : L'opération de montée de version est plus safe depuis la console OVH. Lors de la montée de version faites attention à bien refuser le remplacement des fichiers de configurations sudoers (et un deuxième dont j'ai oublié l'objet, certificats ?). Il s'agit dans ces cas de suivre la recommandation par défaut de l'installation de la distrib qui propose de conserver le fichier et de refuser son remplacement.
 
 Dans mon cas le docker reverse-proxy (nginx) n'arrivait plus à démarrer. Un setup-vm a résolu le problème. Je n'ai pas investigué mais je suppute un problème de certificats.
+
+# page de maintenance sur AlwaysData 
+
+Hello, si à un moment donné vous avez besoin d'activer un site de maintenance, il est possible de le faire via alwaysdata.
+Il suffit de créer un site avec fichiers statiques (cf. image).
+Attention il ne faut pas oublier de supprimer l'enregistrement DNS qui pointe vers l'instance OVH (https://admin.alwaysdata.com/record/?domain=69636).
+Pour l'instant j'ai crée une page html ultra light mais il est possible de modifier cette page pour en faire un truc un peu plus cool.
+IL est possible de se connecter en SSH sur la machine Apache d'alwaysdata et d'uploader des fichiers html
+ssh mission-apprentissage@ssh-mission-apprentissage.alwaysdata.net
+(Le mot de passe SSH est accessible ici : https://admin.alwaysdata.com/ssh/222335/)
+Pour uploader des fichiers :
+```
+scp -r mon-site/ mission-apprentissage@ssh-mission-apprentissage.alwaysdata.net:/home/mission-apprentissage/www/maintenance/
+```
